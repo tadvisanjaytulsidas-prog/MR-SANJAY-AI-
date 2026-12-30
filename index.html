@@ -7,113 +7,56 @@
 
 <style>
 *{box-sizing:border-box}
-
 body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#090912;
- color:white;
+ margin:0;font-family:Arial,sans-serif;
+ background:#090912;color:white;
 }
-
 header{
- padding:18px;
- text-align:center;
- background:#15121f;
- border-bottom:2px solid #d9aa35;
+ padding:18px;text-align:center;
+ background:#15121f;border-bottom:2px solid #d9aa35;
 }
-
 .logo{
- font-size:38px;
- color:#f7c94b;
- font-weight:bold;
+ font-size:38px;color:#f7c94b;font-weight:bold;
  text-shadow:0 0 15px #b8860b;
 }
-
 header h1{margin:5px;color:#fff}
 header p{color:#d9aa35}
-
 .hero{
- text-align:center;
- padding:35px 15px;
+ text-align:center;padding:35px 15px;
  background:linear-gradient(135deg,#171126,#080812);
 }
-
 .hero h2{font-size:30px;color:#f6c94b}
 .hero p{color:#ddd}
-
-.container{
- max-width:650px;
- margin:auto;
- padding:18px;
-}
-
+.container{max-width:650px;margin:auto;padding:18px}
 .card{
- background:#191827;
- border:1px solid #494052;
- border-radius:15px;
- padding:20px;
- margin-bottom:18px;
+ background:#191827;border:1px solid #494052;
+ border-radius:15px;padding:20px;margin-bottom:18px;
 }
-
 h3{color:#f5c34a}
-
 input,select,textarea{
- width:100%;
- padding:13px;
- margin:10px 0;
- border-radius:9px;
- border:1px solid #777;
- background:#292638;
- color:white;
- font-size:15px;
+ width:100%;padding:13px;margin:10px 0;
+ border-radius:9px;border:1px solid #777;
+ background:#292638;color:white;font-size:15px;
 }
-
 button{
- width:100%;
- padding:15px;
+ width:100%;padding:15px;
  background:linear-gradient(90deg,#b8860b,#f7d56b);
- color:#161018;
- font-size:17px;
- font-weight:bold;
- border:0;
- border-radius:10px;
- cursor:pointer;
+ color:#161018;font-size:17px;font-weight:bold;
+ border:0;border-radius:10px;cursor:pointer;
 }
-
-.options{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:8px;
-}
-
+.options{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .options button{padding:12px;font-size:14px}
-
-.options button.active{
- outline:3px solid white;
-}
-
+.options button.active{outline:3px solid white}
 .preview{
- width:100%;
- max-height:300px;
- object-fit:contain;
- margin-top:12px;
- border-radius:10px;
- display:none;
+ width:100%;max-height:300px;object-fit:contain;
+ margin-top:12px;border-radius:10px;display:none;
 }
-
-.notice{
- color:#f5cf68;
- font-size:13px;
- line-height:1.5;
-}
-
+.notice{color:#f5cf68;font-size:13px;line-height:1.5}
 footer{
- text-align:center;
- padding:25px;
- color:#aaa;
+ text-align:center;padding:25px;color:#aaa;
  border-top:1px solid #444;
 }
-
+#logoutBtn{margin-top:10px;background:#444;color:white}
 </style>
 </head>
 
@@ -132,19 +75,26 @@ footer{
 
 <div class="container">
 
+<!-- GOOGLE LOGIN -->
+
+<div class="card">
+ <h3>🔐 Google Account Login</h3>
+ <p id="loginStatus" class="notice">Checking login...</p>
+ <button id="loginBtn" onclick="googleLogin()" style="display:none">
+  LOGIN WITH GOOGLE
+ </button>
+ <button id="logoutBtn" onclick="googleLogout()" style="display:none">
+  LOGOUT
+ </button>
+</div>
+
 <!-- AI IMAGE GENERATOR -->
 
 <div class="card">
-
 <h3>🎨 AI Image Generator</h3>
-
-<p class="notice">
-Describe the image you want to create.
-</p>
-
+<p class="notice">Describe the image you want to create.</p>
 <textarea id="imagePrompt" rows="4"
 placeholder="Describe your dream image..."></textarea>
-
 <select id="imageStyle">
 <option>Realistic Photo</option>
 <option>3D Character</option>
@@ -153,58 +103,34 @@ placeholder="Describe your dream image..."></textarea>
 <option>Fantasy Art</option>
 <option>Professional Portrait</option>
 </select>
-
-<button onclick="generateImage()">
-GENERATE AI IMAGE
-</button>
-
+<button onclick="generateImage()">GENERATE AI IMAGE</button>
 <p id="imageStatus" class="notice"></p>
-
 </div>
 
 <!-- PHOTO UPLOAD -->
 
 <div class="card">
-
 <h3>📸 Upload Your Photo</h3>
-
 <input type="file" id="photo" accept="image/*">
-
 <img id="preview" class="preview" alt="Photo preview">
-
 </div>
 
 <!-- VIDEO DURATION -->
 
 <div class="card">
-
 <h3>🎬 Select Video Duration</h3>
-
 <div class="options">
-
-<button class="active" onclick="duration(15,this)">
-15 Sec
-</button>
-
-<button onclick="duration(30,this)">
-30 Sec
-</button>
-
-<button onclick="duration(60,this)">
-1 Minute
-</button>
-
+<button class="active" onclick="duration(15,this)">15 Sec</button>
+<button onclick="duration(30,this)">30 Sec</button>
+<button onclick="duration(60,this)">1 Minute</button>
 </div>
 </div>
 
 <!-- ACTING STYLE -->
 
 <div class="card">
-
 <h3>🎭 Choose Acting Style</h3>
-
 <select id="acting">
-
 <option>Normal Acting</option>
 <option>Comedy Acting</option>
 <option>Hero Entry</option>
@@ -212,162 +138,194 @@ GENERATE AI IMAGE
 <option>Emotional Acting</option>
 <option>Talking Video</option>
 <option>Custom Acting</option>
-
 </select>
 
 <h3>✍️ Describe Your Video</h3>
-
 <textarea id="prompt" rows="4"
 placeholder="Write what your character should do..."></textarea>
-
 </div>
 
 <!-- MUSIC -->
 
 <div class="card">
-
 <h3>🎵 Music Studio</h3>
-
 <select id="music">
-
 <option>No Music</option>
 <option>Comedy Music</option>
 <option>Action Music</option>
 <option>Romantic Instrumental</option>
 <option>Background Music</option>
-
 </select>
-
 </div>
 
 <!-- VIDEO GENERATION -->
 
 <div class="card">
-
 <h3>✨ Create Your AI Video</h3>
-
 <p class="notice">
 Upload a photo and select your preferred video style.
 Real AI generation requires a connected video-generation service.
 </p>
-
-<button onclick="generate()">
-GENERATE AI VIDEO
-</button>
-
+<button onclick="generate()">GENERATE AI VIDEO</button>
 <p id="status" class="notice"></p>
-
 </div>
 
 <!-- ABOUT -->
 
 <div class="card">
-
 <h3>👑 About MR SANJAY AI</h3>
-
-<p>
-Your creative world. Create photos, videos and music
-with AI technology.
-</p>
-
+<p>Your creative world. Create photos, videos and music with AI technology.</p>
 </div>
 
 </div>
 
 <footer>
-
 <div class="logo">👑 MS</div>
-
 MR SANJAY AI © 2026
-
 <p>Created for Creative Dreams</p>
-
 </footer>
 
-<script>
+<script type="module">
 
-let selectedDuration=15;
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 
-function duration(seconds,btn){
+import {
+ getAuth,
+ GoogleAuthProvider,
+ signInWithRedirect,
+ getRedirectResult,
+ onAuthStateChanged,
+ signOut
+}
+from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
- selectedDuration=seconds;
+const firebaseConfig = {
+ apiKey: "AIzaSyDDQFEen_ywEsmzFaCs19tF56bxZ8NI8Tc",
+ authDomain: "mr-sanjay-ai-9cb6a.firebaseapp.com",
+ projectId: "mr-sanjay-ai-9cb6a",
+ storageBucket: "mr-sanjay-ai-9cb6a.firebasestorage.app",
+ messagingSenderId: "632585464993",
+ appId: "1:632585464993:web:3bdf7d1543b8491b7914e0",
+ measurementId: "G-034R2LCDRZ"
+};
 
- document.querySelectorAll('.options button')
- .forEach(b=>{
-  b.classList.remove('active');
- });
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
 
- btn.classList.add('active');
+let currentUser = null;
+let selectedDuration = 15;
 
+const loginStatus = document.getElementById("loginStatus");
+const loginBtn = document.getElementById("loginBtn");
+const logoutBtn = document.getElementById("logoutBtn");
+
+async function checkRedirect(){
+ try{
+  await getRedirectResult(auth);
+ }catch(error){
+  loginStatus.innerText = "Login error: " + error.message;
+  loginBtn.style.display = "block";
+ }
 }
 
-document.getElementById('photo')
-.addEventListener('change',function(){
+checkRedirect();
 
- const file=this.files[0];
+onAuthStateChanged(auth, (user)=>{
+ currentUser = user;
 
- if(file){
-
-  const preview=document.getElementById('preview');
-
-  preview.src=URL.createObjectURL(file);
-
-  preview.style.display='block';
-
+ if(user){
+  loginStatus.innerText =
+   "Logged in: " + (user.displayName || user.email);
+  loginBtn.style.display = "none";
+  logoutBtn.style.display = "block";
+ }else{
+  loginStatus.innerText = "Please login with your Google account.";
+  loginBtn.style.display = "block";
+  logoutBtn.style.display = "none";
  }
-
 });
 
-function generateImage(){
+window.googleLogin = async function(){
+ try{
+  await signInWithRedirect(auth, provider);
+ }catch(error){
+  loginStatus.innerText = "Login error: " + error.message;
+ }
+};
 
- const prompt=document.getElementById('imagePrompt').value.trim();
+window.googleLogout = async function(){
+ try{
+  await signOut(auth);
+ }catch(error){
+  loginStatus.innerText = "Logout error: " + error.message;
+ }
+};
 
- const style=document.getElementById('imageStyle').value;
+window.duration = function(seconds,btn){
+ selectedDuration = seconds;
+ document.querySelectorAll(".options button").forEach(b=>{
+  b.classList.remove("active");
+ });
+ btn.classList.add("active");
+};
 
- const status=document.getElementById('imageStatus');
+document.getElementById("photo").addEventListener("change",function(){
+ const file = this.files[0];
+ if(file){
+  const preview = document.getElementById("preview");
+  preview.src = URL.createObjectURL(file);
+  preview.style.display = "block";
+ }
+});
+
+window.generateImage = function(){
+ const status = document.getElementById("imageStatus");
+
+ if(!currentUser){
+  status.innerText = "Please login with Google first.";
+  return;
+ }
+
+ const prompt = document.getElementById("imagePrompt").value.trim();
+ const style = document.getElementById("imageStyle").value;
 
  if(!prompt){
-
-  status.innerText='Please describe your image first.';
-
+  status.innerText = "Please describe your image first.";
   return;
-
  }
 
- status.innerText=
- 'Image settings ready. Connect an AI image generation service to create the actual image. Style: '+style;
+ status.innerText =
+  "Login successful. Image settings ready. Connect an AI image service to create the actual image. Style: " + style;
+};
 
-}
+window.generate = function(){
+ const status = document.getElementById("status");
 
-function generate(){
+ if(!currentUser){
+  status.innerText = "Please login with Google first.";
+  return;
+ }
 
- const photo=document.getElementById('photo').files[0];
-
- const prompt=document.getElementById('prompt').value;
-
- const status=document.getElementById('status');
+ const photo = document.getElementById("photo").files[0];
+ const prompt = document.getElementById("prompt").value.trim();
 
  if(!photo){
-
-  status.innerText='Please upload a photo first.';
-
+  status.innerText = "Please upload a photo first.";
   return;
-
  }
 
- if(!prompt.trim()){
-
-  status.innerText='Please describe your video.';
-
+ if(!prompt){
+  status.innerText = "Please describe your video.";
   return;
-
  }
 
- status.innerText=
- 'Your settings are ready. Duration: '+selectedDuration+
- ' seconds. Connect an AI video generation service to create the actual video.';
-
-}
+ status.innerText =
+  "Login successful. Settings ready. Duration: " +
+  selectedDuration +
+  " seconds. An AI video service is still required.";
+};
 
 </script>
 
