@@ -75,20 +75,16 @@ footer{
 
 <div class="container">
 
-<!-- GOOGLE LOGIN -->
-
 <div class="card">
  <h3>🔐 Google Account Login</h3>
  <p id="loginStatus" class="notice">Checking login...</p>
- <button id="loginBtn" onclick="googleLogin()" style="display:none">
-  LOGIN WITH GOOGLE
+ <button id="loginBtn" onclick="googleLogin()">
+ LOGIN WITH GOOGLE
  </button>
  <button id="logoutBtn" onclick="googleLogout()" style="display:none">
-  LOGOUT
+ LOGOUT
  </button>
 </div>
-
-<!-- AI IMAGE GENERATOR -->
 
 <div class="card">
 <h3>🎨 AI Image Generator</h3>
@@ -107,15 +103,11 @@ placeholder="Describe your dream image..."></textarea>
 <p id="imageStatus" class="notice"></p>
 </div>
 
-<!-- PHOTO UPLOAD -->
-
 <div class="card">
 <h3>📸 Upload Your Photo</h3>
 <input type="file" id="photo" accept="image/*">
 <img id="preview" class="preview" alt="Photo preview">
 </div>
-
-<!-- VIDEO DURATION -->
 
 <div class="card">
 <h3>🎬 Select Video Duration</h3>
@@ -125,8 +117,6 @@ placeholder="Describe your dream image..."></textarea>
 <button onclick="duration(60,this)">1 Minute</button>
 </div>
 </div>
-
-<!-- ACTING STYLE -->
 
 <div class="card">
 <h3>🎭 Choose Acting Style</h3>
@@ -145,8 +135,6 @@ placeholder="Describe your dream image..."></textarea>
 placeholder="Write what your character should do..."></textarea>
 </div>
 
-<!-- MUSIC -->
-
 <div class="card">
 <h3>🎵 Music Studio</h3>
 <select id="music">
@@ -158,8 +146,6 @@ placeholder="Write what your character should do..."></textarea>
 </select>
 </div>
 
-<!-- VIDEO GENERATION -->
-
 <div class="card">
 <h3>✨ Create Your AI Video</h3>
 <p class="notice">
@@ -169,8 +155,6 @@ Real AI generation requires a connected video-generation service.
 <button onclick="generate()">GENERATE AI VIDEO</button>
 <p id="status" class="notice"></p>
 </div>
-
-<!-- ABOUT -->
 
 <div class="card">
 <h3>👑 About MR SANJAY AI</h3>
@@ -193,8 +177,7 @@ from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {
  getAuth,
  GoogleAuthProvider,
- signInWithRedirect,
- getRedirectResult,
+ signInWithPopup,
  onAuthStateChanged,
  signOut
 }
@@ -214,6 +197,10 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const provider = new GoogleAuthProvider();
 
+provider.setCustomParameters({
+ prompt: "select_account"
+});
+
 let currentUser = null;
 let selectedDuration = 15;
 
@@ -221,18 +208,7 @@ const loginStatus = document.getElementById("loginStatus");
 const loginBtn = document.getElementById("loginBtn");
 const logoutBtn = document.getElementById("logoutBtn");
 
-async function checkRedirect(){
- try{
-  await getRedirectResult(auth);
- }catch(error){
-  loginStatus.innerText = "Login error: " + error.message;
-  loginBtn.style.display = "block";
- }
-}
-
-checkRedirect();
-
-onAuthStateChanged(auth, (user)=>{
+onAuthStateChanged(auth, (user) => {
  currentUser = user;
 
  if(user){
@@ -241,25 +217,38 @@ onAuthStateChanged(auth, (user)=>{
   loginBtn.style.display = "none";
   logoutBtn.style.display = "block";
  }else{
-  loginStatus.innerText = "Please login with your Google account.";
+  loginStatus.innerText =
+   "Please login with your Google account.";
   loginBtn.style.display = "block";
   logoutBtn.style.display = "none";
  }
 });
 
 window.googleLogin = async function(){
+ loginStatus.innerText = "Opening Google Login...";
+ loginBtn.disabled = true;
+
  try{
-  await signInWithRedirect(auth, provider);
+  const result = await signInWithPopup(auth, provider);
+  currentUser = result.user;
+  loginStatus.innerText =
+   "Login successful: " +
+   (result.user.displayName || result.user.email);
  }catch(error){
-  loginStatus.innerText = "Login error: " + error.message;
+  loginStatus.innerText =
+   "Login error: " + error.code + " - " + error.message;
+ }finally{
+  loginBtn.disabled = false;
  }
 };
 
 window.googleLogout = async function(){
  try{
   await signOut(auth);
+  loginStatus.innerText = "You are logged out.";
  }catch(error){
-  loginStatus.innerText = "Logout error: " + error.message;
+  loginStatus.innerText =
+   "Logout error: " + error.message;
  }
 };
 
