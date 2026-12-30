@@ -1,44 +1,52 @@
-
 <!DOCTYPE html>
 <html lang="gu">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MR SANJAY AI - Creator Studio</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
  margin:0;
  font-family:Arial,sans-serif;
  background:#090912;
  color:white;
 }
+
 header{
  padding:18px;
  text-align:center;
  background:#15121f;
  border-bottom:2px solid #d9aa35;
 }
+
 .logo{
  font-size:38px;
  color:#f7c94b;
  font-weight:bold;
  text-shadow:0 0 15px #b8860b;
 }
+
 header h1{margin:5px;color:#fff}
 header p{color:#d9aa35}
+
 .hero{
  text-align:center;
  padding:35px 15px;
  background:linear-gradient(135deg,#171126,#080812);
 }
+
 .hero h2{font-size:30px;color:#f6c94b}
 .hero p{color:#ddd}
+
 .container{
  max-width:650px;
  margin:auto;
  padding:18px;
 }
+
 .card{
  background:#191827;
  border:1px solid #494052;
@@ -46,7 +54,9 @@ header p{color:#d9aa35}
  padding:20px;
  margin-bottom:18px;
 }
+
 h3{color:#f5c34a}
+
 input,select,textarea{
  width:100%;
  padding:13px;
@@ -57,6 +67,7 @@ input,select,textarea{
  color:white;
  font-size:15px;
 }
+
 button{
  width:100%;
  padding:15px;
@@ -68,14 +79,20 @@ button{
  border-radius:10px;
  cursor:pointer;
 }
+
 .options{
  display:grid;
  grid-template-columns:repeat(3,1fr);
  gap:8px;
 }
+
 .options button{padding:12px;font-size:14px}
-.options button.active{outline:3px solid white}
-#preview{
+
+.options button.active{
+ outline:3px solid white;
+}
+
+.preview{
  width:100%;
  max-height:300px;
  object-fit:contain;
@@ -83,19 +100,23 @@ button{
  border-radius:10px;
  display:none;
 }
+
 .notice{
  color:#f5cf68;
  font-size:13px;
  line-height:1.5;
 }
+
 footer{
  text-align:center;
  padding:25px;
  color:#aaa;
  border-top:1px solid #444;
 }
+
 </style>
 </head>
+
 <body>
 
 <header>
@@ -106,112 +127,248 @@ footer{
 
 <section class="hero">
  <h2>Create Your Imagination</h2>
- <p>Photo to Video | AI Acting | Music | Creative Studio</p>
+ <p>AI Photo | AI Video | Acting | Music</p>
 </section>
 
 <div class="container">
 
- <div class="card">
-  <h3>📸 Upload Your Photo</h3>
-  <input type="file" id="photo" accept="image/*">
-  <img id="preview" alt="Photo preview">
- </div>
+<!-- AI IMAGE GENERATOR -->
 
- <div class="card">
-  <h3>🎬 Select Video Duration</h3>
-  <div class="options">
-   <button class="active" onclick="duration(15,this)">15 Sec</button>
-   <button onclick="duration(30,this)">30 Sec</button>
-   <button onclick="duration(60,this)">1 Minute</button>
-  </div>
- </div>
+<div class="card">
 
- <div class="card">
-  <h3>🎭 Choose Acting Style</h3>
-  <select id="acting">
-   <option>Normal Acting</option>
-   <option>Comedy Acting</option>
-   <option>Hero Entry</option>
-   <option>Dance</option>
-   <option>Emotional Acting</option>
-   <option>Talking Video</option>
-   <option>Custom Acting</option>
-  </select>
+<h3>🎨 AI Image Generator</h3>
 
-  <h3>✍️ Describe Your Video</h3>
-  <textarea id="prompt" rows="4"
-  placeholder="Write what your character should do..."></textarea>
- </div>
+<p class="notice">
+Describe the image you want to create.
+</p>
 
- <div class="card">
-  <h3>🎵 Music Studio</h3>
-  <select id="music">
-   <option>No Music</option>
-   <option>Comedy Music</option>
-   <option>Action Music</option>
-   <option>Romantic Instrumental</option>
-   <option>Background Music</option>
-  </select>
- </div>
+<textarea id="imagePrompt" rows="4"
+placeholder="Describe your dream image..."></textarea>
 
- <div class="card">
-  <h3>✨ Create Your AI Video</h3>
-  <p class="notice">
-   Upload a photo and select your preferred video style.
-   Real AI generation requires a connected video-generation service.
-  </p>
-  <button onclick="generate()">GENERATE AI VIDEO</button>
-  <p id="status"></p>
- </div>
+<select id="imageStyle">
+<option>Realistic Photo</option>
+<option>3D Character</option>
+<option>Cinematic Style</option>
+<option>Anime Style</option>
+<option>Fantasy Art</option>
+<option>Professional Portrait</option>
+</select>
 
- <div class="card">
-  <h3>👑 About MR SANJAY AI</h3>
-  <p>Your creative world. Create photos, videos and music with AI technology.</p>
- </div>
+<button onclick="generateImage()">
+GENERATE AI IMAGE
+</button>
+
+<p id="imageStatus" class="notice"></p>
+
+</div>
+
+<!-- PHOTO UPLOAD -->
+
+<div class="card">
+
+<h3>📸 Upload Your Photo</h3>
+
+<input type="file" id="photo" accept="image/*">
+
+<img id="preview" class="preview" alt="Photo preview">
+
+</div>
+
+<!-- VIDEO DURATION -->
+
+<div class="card">
+
+<h3>🎬 Select Video Duration</h3>
+
+<div class="options">
+
+<button class="active" onclick="duration(15,this)">
+15 Sec
+</button>
+
+<button onclick="duration(30,this)">
+30 Sec
+</button>
+
+<button onclick="duration(60,this)">
+1 Minute
+</button>
+
+</div>
+</div>
+
+<!-- ACTING STYLE -->
+
+<div class="card">
+
+<h3>🎭 Choose Acting Style</h3>
+
+<select id="acting">
+
+<option>Normal Acting</option>
+<option>Comedy Acting</option>
+<option>Hero Entry</option>
+<option>Dance</option>
+<option>Emotional Acting</option>
+<option>Talking Video</option>
+<option>Custom Acting</option>
+
+</select>
+
+<h3>✍️ Describe Your Video</h3>
+
+<textarea id="prompt" rows="4"
+placeholder="Write what your character should do..."></textarea>
+
+</div>
+
+<!-- MUSIC -->
+
+<div class="card">
+
+<h3>🎵 Music Studio</h3>
+
+<select id="music">
+
+<option>No Music</option>
+<option>Comedy Music</option>
+<option>Action Music</option>
+<option>Romantic Instrumental</option>
+<option>Background Music</option>
+
+</select>
+
+</div>
+
+<!-- VIDEO GENERATION -->
+
+<div class="card">
+
+<h3>✨ Create Your AI Video</h3>
+
+<p class="notice">
+Upload a photo and select your preferred video style.
+Real AI generation requires a connected video-generation service.
+</p>
+
+<button onclick="generate()">
+GENERATE AI VIDEO
+</button>
+
+<p id="status" class="notice"></p>
+
+</div>
+
+<!-- ABOUT -->
+
+<div class="card">
+
+<h3>👑 About MR SANJAY AI</h3>
+
+<p>
+Your creative world. Create photos, videos and music
+with AI technology.
+</p>
+
+</div>
 
 </div>
 
 <footer>
- <div class="logo">👑 MS</div>
- MR SANJAY AI © 2026
- <p>Created for Creative Dreams</p>
+
+<div class="logo">👑 MS</div>
+
+MR SANJAY AI © 2026
+
+<p>Created for Creative Dreams</p>
+
 </footer>
 
 <script>
+
 let selectedDuration=15;
 
 function duration(seconds,btn){
+
  selectedDuration=seconds;
- document.querySelectorAll('.options button').forEach(b=>{
+
+ document.querySelectorAll('.options button')
+ .forEach(b=>{
   b.classList.remove('active');
  });
+
  btn.classList.add('active');
+
 }
 
-document.getElementById('photo').addEventListener('change',function(){
+document.getElementById('photo')
+.addEventListener('change',function(){
+
  const file=this.files[0];
+
  if(file){
+
   const preview=document.getElementById('preview');
+
   preview.src=URL.createObjectURL(file);
+
   preview.style.display='block';
+
  }
+
 });
 
+function generateImage(){
+
+ const prompt=document.getElementById('imagePrompt').value.trim();
+
+ const style=document.getElementById('imageStyle').value;
+
+ const status=document.getElementById('imageStatus');
+
+ if(!prompt){
+
+  status.innerText='Please describe your image first.';
+
+  return;
+
+ }
+
+ status.innerText=
+ 'Image settings ready. Connect an AI image generation service to create the actual image. Style: '+style;
+
+}
+
 function generate(){
+
  const photo=document.getElementById('photo').files[0];
+
  const prompt=document.getElementById('prompt').value;
+
  const status=document.getElementById('status');
 
  if(!photo){
+
   status.innerText='Please upload a photo first.';
+
   return;
+
  }
+
  if(!prompt.trim()){
+
   status.innerText='Please describe your video.';
+
   return;
+
  }
- status.innerText='Your settings are ready. Connect an AI video generation API to create the actual video.';
+
+ status.innerText=
+ 'Your settings are ready. Duration: '+selectedDuration+
+ ' seconds. Connect an AI video generation service to create the actual video.';
+
 }
+
 </script>
 
 </body>
